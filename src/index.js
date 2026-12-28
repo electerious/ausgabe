@@ -16,8 +16,8 @@ const defaultTypeOptions = {
 }
 
 /**
- * Flattens a block into an array of lines, as some blocks need to be written in multiple lines
- * (e.g. errors and their stack trace).
+ * Flattens a block into an array of lines, as some blocks need to be written in multiple lines (e.g. errors and their
+ * stack trace).
  *
  * @param {any} block - The block to parse that may contain zero or more substitution strings.
  * @param {any[]} substitutions - Data with which to replace substitution strings within `block`.
@@ -27,6 +27,7 @@ const defaultTypeOptions = {
 const flattenBlock = (block, substitutions, includeStack) => {
   if (block instanceof Error) {
     const message = block.message
+    // eslint-disable-next-line unicorn/no-unnecessary-boolean-comparison -- Only an explicit false suppresses the stack.
     if (includeStack === false) return [message]
 
     const stack = block.stack ?? ''
@@ -45,8 +46,8 @@ const flattenBlock = (block, substitutions, includeStack) => {
 }
 
 /**
- * Flattens a message into an array of blocks, as some messages need to be written in multiple blocks
- * (e.g. errors, error causes and aggregate errors).
+ * Flattens a message into an array of blocks, as some messages need to be written in multiple blocks (e.g. errors,
+ * error causes and aggregate errors).
  *
  * @param {any} message - The message to flatten.
  * @returns {any[]} - Array of blocks.
@@ -83,8 +84,8 @@ const write =
  * Creates a logger instance with the specified types and options.
  *
  * @param {object} types - Logger types configuration. Each key is a log type with its options.
- * @param {?object} options - Global options for the logger.
- * @param {?number} options.indention - Indentation level for log labels.
+ * @param {object | null} options - Global options for the logger.
+ * @param {number | null} options.indention - Indentation level for log labels.
  * @returns {object} - Logger instance with methods for each log type.
  */
 export const createLogger = (types, options) => {
